@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>紅包道具</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="紅包道具">
+<meta name="theme-color" content="#f6f3ef">
+<meta name="color-scheme" content="light">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<!-- 拍攝道具：不連網、不碰真錢、不收任何帳號資料。所有畫面與金額都是假的。 -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#f6f3ef;color-scheme:light;
+  font-family:-apple-system,"PingFang SC","PingFang TC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+
+/* ---------- 工作人員控制頁 ---------- */
+#setup{position:fixed;inset:0;overflow-y:auto;background:#f6f3ef;color:#2a1a14;-webkit-overflow-scrolling:touch}
+#setup .in{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 40px)}
+#setup h1{font-size:24px;margin:0 0 4px;letter-spacing:.02em}
+#setup .sub{font-size:14px;line-height:1.55;color:#7a665c;margin:0 0 16px}
+.warn{background:#fff3d6;border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.55;margin:0 0 14px;color:#5b4410}
+.scene{display:block;width:100%;text-align:left;background:#b3261e;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.scene b{display:block;font-size:18px}
+.scene span{display:block;font-size:14px;opacity:.88;margin-top:3px;line-height:1.45}
+.scene.two{background:#3b2c26}
+#setup h2{font-size:15px;margin:26px 0 8px}
+.how{font-size:14px;line-height:1.7;color:#4d3d35;margin:0;padding-left:20px}
+.card{background:#fff;border-radius:12px;padding:4px 14px}
+.f{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #eee7e1;font-size:15px}
+.card .f:last-child{border-bottom:0}
+.f>label{flex:0 0 118px;color:#4d3d35}
+.f input[type=text],.f input[type=number],.f select{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;text-align:right;color:#2a1a14;padding:10px 0;outline-offset:2px}
+.f input[type=checkbox]{margin-left:auto;width:22px;height:22px;accent-color:#b3261e}
+.f.col{flex-direction:column;align-items:stretch;padding:10px 0;gap:6px}
+.f.col>label{flex:none}
+.f textarea{width:100%;min-height:104px;border:1px solid #e2d9d2;border-radius:8px;padding:9px 10px;font:inherit;font-size:16px;line-height:1.5;resize:vertical;color:#2a1a14;background:#fffdfb}
+.hint{font-size:13px;color:#7a665c;line-height:1.5;margin:6px 2px 0}
+.avs{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0}
+.avs label{width:58px;text-align:center;font-size:12px;color:#4d3d35;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.avs .av{width:48px;height:48px;margin:0 auto 4px}
+.avs input{position:absolute;opacity:0;width:1px;height:1px}
+.plain{display:block;width:100%;padding:13px;border-radius:12px;background:#e9e1da;font-size:15px;margin-top:12px;text-align:center}
+
+/* ---------- 手機畫面 ---------- */
+#phone{position:fixed;inset:0;margin:0 auto;max-width:480px;background:#ededed;color:#111;overflow:hidden;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#app{position:absolute;inset:0;display:flex;flex-direction:column}
+.sb{flex:none;height:32px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.sb i{display:flex;gap:6px;align-items:center;font-style:normal}
+.nofake .sb{height:env(safe-area-inset-top);min-height:0;padding:0;overflow:hidden}
+.nofake .sb>*{display:none}
+.nav{flex:none;height:46px;display:grid;grid-template-columns:72px 1fr 72px;align-items:center;font-size:17px;font-weight:600;border-bottom:.5px solid #d8d8d8;position:relative}
+.nav .t{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .l{padding-left:14px;display:flex;align-items:center}
+.nav .r{padding-right:16px;justify-self:end;display:flex}
+#hot{position:absolute;inset:0 64px 0 64px;z-index:2}
+#list{flex:1;overflow-y:auto;padding:12px 12px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#list::-webkit-scrollbar{display:none}
+.tm{text-align:center;font-size:12px;color:#9a9a9a;margin:4px 0 14px}
+.sys{text-align:center;font-size:13px;color:#9a9a9a;margin:2px 0 16px}
+.sys svg{width:12px;height:14px;vertical-align:-2px;margin-right:4px}
+.sys em{font-style:normal;color:#f0943a}
+.m{display:flex;gap:9px;margin-bottom:16px}
+.m.me{flex-direction:row-reverse}
+.m.new{animation:pop .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.av{width:42px;height:42px;border-radius:6px;flex:none;overflow:hidden;background:#ccc}
+.av svg,.av img{width:100%;height:100%;display:block;object-fit:cover}
+.bd{max-width:70%;min-width:0}
+.nm{font-size:12px;color:#8a8a8a;margin:-2px 0 4px 1px}
+.me .nm{display:none}
+.bb{position:relative;background:#fff;border-radius:6px;padding:10px 12px;font-size:17px;line-height:1.4;overflow-wrap:anywhere;width:fit-content}
+.me .bb{background:#95ec69;margin-left:auto}
+.bb:before{content:"";position:absolute;left:-5px;top:15px;border:6px solid transparent;border-left:0;border-right-color:#fff}
+.me .bb:before{left:auto;right:-5px;border:6px solid transparent;border-right:0;border-left-color:#95ec69}
+.rp{position:relative;display:block;width:min(62vw,250px);text-align:left;background:#fa9d3b;border-radius:6px;color:#fff;transition:filter .1s}
+.rp:active{filter:brightness(.93)}
+.rp:before{content:"";position:absolute;left:-5px;top:15px;border:6px solid transparent;border-left:0;border-right-color:#fa9d3b}
+.me .rp{margin-left:auto}
+.me .rp:before{left:auto;right:-5px;border:6px solid transparent;border-right:0;border-left-color:#fa9d3b}
+.rp .u{display:flex;align-items:center;gap:11px;padding:13px 13px 12px;font-size:16.5px;min-height:68px}
+.rp .u svg{width:34px;height:41px;flex:none}
+.rp .u div{min-width:0}
+.rp .u b{font-weight:400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.rp .u small{display:block;font-size:12.5px;opacity:.95;margin-top:2px}
+.rp .d{margin:0 13px;border-top:.5px solid rgba(255,255,255,.35);font-size:11.5px;padding:4px 0 5px;color:rgba(255,255,255,.9)}
+.rp.done{background:#fde1c3}
+.rp.done:before{border-right-color:#fde1c3}
+.me .rp.done:before{border-right-color:transparent;border-left-color:#fde1c3}
+.rp.done .d{color:#fff;border-color:rgba(255,255,255,.7)}
+.rp.done .u svg{opacity:.72}
+.bar{flex:none;background:#f7f7f7;border-top:.5px solid #d8d8d8;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.bar .box{flex:1;height:40px;background:#fff;border-radius:6px}
+.bar svg{width:29px;height:29px;display:block}
+.panel{flex:none;background:#f7f7f7;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 0;padding:22px 14px calc(26px + env(safe-area-inset-bottom));border-top:.5px solid #dedede}
+.panel button{font-size:12px;color:#7a7a7a;display:flex;flex-direction:column;align-items:center;gap:8px}
+.panel span{width:60px;height:60px;border-radius:14px;background:#fff;display:grid;place-items:center}
+.panel svg{width:29px;height:29px}
+
+/* 紅包彈窗 */
+#dlg{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.6);display:grid;place-items:center;animation:fade .18s both}
+@keyframes fade{from{opacity:0}}
+.env{position:relative;width:min(82vw,340px);aspect-ratio:.605;border-radius:16px;background:#cf4b38;overflow:hidden;color:#ebcd9a;text-align:center;animation:envin .28s cubic-bezier(.2,1.1,.4,1) both}
+@keyframes envin{from{transform:scale(.72);opacity:0}}
+.env:before{content:"";position:absolute;left:-30%;right:-30%;top:-40%;height:115%;border-radius:50%;background:#e0573f;box-shadow:0 3px 9px rgba(90,15,5,.28)}
+.env .c{position:absolute;left:0;right:0;top:17%;padding:0 24px}
+.env .who{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:500}
+.env .who .av{width:26px;height:26px;border-radius:4px}
+.env .g{font-size:24px;line-height:1.35;margin-top:20px;font-weight:500}
+.coin{position:absolute;left:50%;top:75%;width:100px;height:100px;margin:-50px 0 0 -50px;perspective:500px;z-index:2}
+.coin span{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#f4ddb3,#e9c88f);color:#3d3026;font-size:40px;font-family:"Songti SC","Noto Serif SC","Noto Serif CJK SC","SimSun",serif;font-weight:700;display:grid;place-items:center;box-shadow:0 3px 8px rgba(80,10,0,.28);transition:transform .07s}
+.coin:active span{transform:scale(.93)}
+.coin.hit span{animation:hit .16s}
+@keyframes hit{50%{transform:scale(.86) rotate(-5deg)}}
+.coin.spin span{animation:spin .62s linear infinite}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.env .look{position:absolute;left:0;right:0;bottom:4.5%;font-size:13px;opacity:.9}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+.x{width:40px;height:40px;border-radius:50%;border:1.5px solid #ebcd9a;color:#ebcd9a;display:grid;place-items:center}
+.x svg{width:17px;height:17px}
+.env.open{animation:envout .3s ease-in both}
+@keyframes envout{to{transform:scale(1.5);opacity:0}}
+
+/* 領取結果 */
+.page{position:absolute;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column;animation:fade .25s both}
+.page.slide{animation:slide .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{transform:translateX(100%)}}
+.top{flex:none;position:relative;background:#fff;color:#f7dcae}
+.top .sb,.top .nav{background:#e0573f}
+.top .nav{box-shadow:0 -2px 0 #e0573f,0 1px 0 #e0573f}
+.top .nav{border:0;font-size:16px;font-weight:400}
+.top .arc{height:35px;margin-top:-1px;background:linear-gradient(#e0573f 8px,#fff 8px);position:relative;overflow:hidden}
+.top .arc:before{content:"";position:absolute;left:-25%;right:-25%;top:-80px;height:108px;border-radius:0 0 50% 50%;background:#e0573f;box-shadow:0 1px 0 2px #e9c88f}
+.res{flex:1;overflow-y:auto;text-align:center;overscroll-behavior:contain}
+.res::-webkit-scrollbar{display:none}
+.res .who{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:600;margin-top:22px}
+.res .who .av{width:28px;height:28px;border-radius:4px}
+.res .who u{text-decoration:none;font-size:11px;font-weight:500;background:#e5bb74;color:#fff;border-radius:3px;padding:1px 4px}
+.res .g{font-size:15px;color:#9a9a9a;margin-top:10px}
+.res .amt{color:#bf9b5c;margin-top:22px;font-size:58px;font-weight:600;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums}
+.res .amt small{font-size:17px;font-weight:500;margin-left:5px;letter-spacing:0}
+.res .amt.in{animation:amt .5s cubic-bezier(.2,1.5,.4,1) both .1s}
+@keyframes amt{from{transform:scale(.4);opacity:0}}
+.res .to{font-size:14px;color:#bf9b5c;margin-top:8px}
+.res .sep{height:10px;background:#f2f2f2;margin-top:34px}
+.res .cnt{text-align:left;font-size:14px;color:#9a9a9a;padding:11px 16px;border-bottom:.5px solid #ececec}
+.row{display:flex;gap:11px;padding:11px 16px 11px 0;margin-left:16px;border-bottom:.5px solid #ececec;text-align:left}
+.row .n{flex:1;min-width:0;font-size:16.5px}
+.row .n small{display:block;font-size:13px;color:#a5a5a5;margin-top:3px}
+.row .a{font-size:16.5px;text-align:right;font-variant-numeric:tabular-nums}
+.row .a small{display:block;font-size:13px;color:#e8a33b;margin-top:3px}
+
+/* 發紅包 */
+#send{background:#ededed}
+#send .nav{border:0}
+#send .kind{font-size:14px;color:#c8a35b;padding:12px 18px 8px}
+.fld{display:flex;align-items:center;background:#fff;border-radius:8px;margin:0 14px 14px;height:56px;padding:0 15px;font-size:17px;gap:8px}
+.fld em{font-style:normal;background:#e5bb74;color:#fff;font-size:11px;border-radius:3px;padding:1px 4px}
+.fld .v{margin-left:auto;color:#111;font-variant-numeric:tabular-nums}
+.fld .v.ph{color:#b9b9b9}
+.fld.on .v:after{content:"";display:inline-block;width:2px;height:21px;background:#07c160;vertical-align:-4px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.big{text-align:center;font-size:50px;font-weight:600;margin:40px 0 26px;font-variant-numeric:tabular-nums}
+.go{display:block;width:196px;height:50px;border-radius:8px;background:#e0573f;color:#fff;font-size:18px;font-weight:500;margin:0 auto}
+.go:disabled{opacity:.4}
+.go:active{filter:brightness(.93)}
+.kb{position:absolute;left:0;right:0;bottom:0;background:#f7f7f7;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:54px;gap:7px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));animation:up .2s both}
+@keyframes up{from{transform:translateY(100%)}}
+.kb button{background:#fff;border-radius:6px;font-size:24px}
+.kb button:active{background:#dcdcdc}
+.kb .z{grid-column:span 2}
+.kb .ok{grid-column:4;grid-row:2/5;background:#07c160;color:#fff;font-size:18px}
+.toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:40;width:124px;height:124px;border-radius:12px;background:rgba(40,40,40,.92);display:grid;place-items:center}
+.toast:before{content:"";width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* 隱藏選單 */
+#ctl{position:absolute;inset:0;z-index:90;background:rgba(20,10,6,.82);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px}
+#ctl button{background:#fff;border-radius:12px;padding:17px;font-size:18px;text-align:center}
+#ctl button:first-of-type{background:#b3261e;color:#fff;font-weight:600}
+#ctl p{color:#f2e7df;font-size:14px;text-align:center;margin:0 0 4px}
+</style>
+</head>
+<body>
+
+<div id="setup"><div class="in">
+  <h1>紅包拍攝道具</h1>
+  <p class="sub">拍片用的假畫面：沒有登入、不碰真錢、不會送出任何資料，名字和金額都是假的。選一支手機要演的角色，畫面就會全螢幕開始。<br><span lang="en">Film prop. Fictional screens only: no login, no payment, nothing is sent anywhere.</span></p>
+  <div class="warn" id="ios" hidden>iPhone 要全螢幕：在 Safari 按「分享」→「加入主畫面」（有「以網頁 App 打開」就讓它開著），再趁有網路時從主畫面的圖示打開一次。之後沒有網路也能用。</div>
+  <button class="scene" data-go="grab"><b>搶紅包（男生的手機）</b><span>群裡跳出紅包 → 點開 → 按「開」→ 看到金額</span></button>
+  <button class="scene two" data-go="send"><b>發紅包（女生的手機）</b><span>收到群訊息 → 按 ＋ → 紅包 → 輸入金額 → 發出，大家陸續領取</span></button>
+
+  <h2>拍攝時怎麼控制</h2>
+  <ul class="how">
+    <li><b>點一下群名</b>：放出下一則訊息或紅包（也可以改成倒數自動放）</li>
+    <li><b>長按群名 1 秒</b>：叫出選單，重來一次或回到這一頁</li>
+    <li>接藍牙鍵盤可以遠端操作：<b>空白鍵</b>放下一則，<b>R</b> 重來</li>
+  </ul>
+
+  <div id="iosList" hidden><h2>iPhone 開拍前</h2>
+  <ul class="how">
+    <li><b>自動鎖定</b>：設定 → 螢幕顯示與亮度 → 自動鎖定 → 永不</li>
+    <li><b>時間</b>：頂端是 iPhone 自己的時間。要固定成晚上，到 設定 → 一般 → 日期與時間，關掉「自動設定」再調。聊天裡的時間會跟著它</li>
+    <li><b>外觀</b>：用淺色模式，關掉原彩顯示和自動亮度</li>
+    <li><b>通知</b>：先關掉會跳通知的 App</li>
+    <li><b>防止滑出畫面</b>：設定 → 輔助使用 → 引導使用模式，開拍前按側邊按鈕三下</li>
+  </ul></div>
+  <p class="hint" id="syncmsg" style="margin-top:22px"></p>
+
+  <h2>群組與角色</h2>
+  <div class="card" id="c1"></div>
+  <h2>頭像（點一下換照片）</h2>
+  <div class="card"><div class="avs" id="avs"></div></div>
+  <h2>紅包</h2>
+  <div class="card" id="c2"></div>
+  <h2>對話</h2>
+  <div class="card" id="c3"></div>
+  <p class="hint">每行一則，格式是「名字：內容」。內容寫 [紅包] 就會跳出紅包。</p>
+  <h2>控制</h2>
+  <div class="card" id="c4"></div>
+  <button class="plain" id="reset">全部恢復預設值</button>
+</div></div>
+
+<div id="phone" hidden>
+  <div id="app">
+    <div class="sb" data-sb></div>
+    <div class="nav"><div class="l" data-i="back"></div><div class="t" id="title"></div><div class="r" data-i="more"></div><div id="hot"></div></div>
+    <div id="list"></div>
+    <div class="bar"><span data-i="voice"></span><div class="box"></div><span data-i="smile"></span><button id="plus" aria-label="更多" data-i="plus"></button></div>
+    <div class="panel" id="panel" hidden></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = (q, r = document) => r.querySelector(q);
+const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- 設定 ---------- */
+const DEF = {
+  group: "温哥华年味群", sender: "小雅", grabber: "阿杰", others: "Lily、小陈、Kevin、安安、大伟、Grace、Vivian",
+  greet: "送你新年好彩头", label: "红包", total: "888.00", mine: "188.88",
+  hist: "小陈：大家新年快乐！🎉\n阿杰：新年快乐！火锅吃起来\nLily：今年谁先发红包？👀",
+  cueGrab: "小雅：来啦来啦，手快有手慢无！\n小雅：[红包]",
+  cueSend: "阿杰：@小雅 红包呢？😆\n安安：坐等大红包～",
+  cue: "tap", delay: 5, taps: 1, anyKey: true, sound: false, vibrate: true, bar: "auto", clock: "20:08",
+  avatars: {},
+};
+const WEB = true;
+const KEY = "redPacketProp1";
+let cfg = { ...DEF }, online = false;
+/* 只收認得的欄位，頭像只收圖片資料 */
+function clean(o) {
+  const r = { ...DEF, avatars: {} };
+  if (!o || typeof o !== "object") return r;
+  for (const k of Object.keys(DEF)) if (k !== "avatars" && typeof o[k] === typeof DEF[k]) r[k] = o[k];
+  for (const [n, v] of Object.entries(o.avatars || {})) if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) r.avatars[n] = v;
+  return r;
+}
+async function ask(opt, ms) {
+  if (WEB || !location.protocol.startsWith("http")) return null;
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch("settings", { cache: "no-store", signal: c.signal, ...opt }); return r.ok ? r : null; } catch (e) { return null; } finally { clearTimeout(t); }
+}
+const local = () => { try { return clean(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { return clean({}); } };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} };
+let dirty = 0;
+async function load(ms) {
+  if (dirty) return;   // 剛改的還沒存完，不要被蓋掉
+  const r = await ask({}, ms);
+  online = !!r;
+  try { const j = r ? await r.json() : {}; cfg = Object.keys(j).length ? clean(j) : local(); } catch (e) { cfg = local(); }
+  keep(); status();
+}
+let offline = false;
+function status() {
+  $("#syncmsg").textContent = WEB
+    ? (offline ? "✓ 離線可用，已準備好。" : "正在準備離線使用，先保持網路連線…") + "設定只存在這支手機，兩支手機要各設一次。"
+    : online ? "設定存在電腦上，兩支手機共用。改完後，手機按「重來一次」就會更新。" : "沒有連到電腦，設定只存在這支手機。";
+}
+/* 線上版：把網頁存進手機，真的存好了才顯示「離線可用」 */
+async function prepare() {
+  if (!WEB || !("serviceWorker" in navigator)) return;
+  try {
+    await navigator.serviceWorker.register("sw.js");
+    await navigator.serviceWorker.ready;
+    navigator.storage?.persist?.();
+    const url = new URL("./", location.href).href;
+    for (let i = 0; i < 20 && !offline; i++) { offline = !!(await caches.match(url)); if (!offline) await new Promise((r) => setTimeout(r, 500)); }
+  } catch (e) {}
+  status();
+}
+function save() {
+  keep(); clearTimeout(dirty);
+  dirty = setTimeout(async () => {
+    const r = await ask({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cfg) }, 4000);
+    dirty = 0; online = !!r; status();
+  }, 350);
+}
+const others = () => cfg.others.split(/[、,，\s]+/).filter(Boolean);
+const people = () => [...new Set([cfg.sender, cfg.grabber, ...others()])];
+const IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const STANDALONE = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
+
+const FORM = {
+  c1: [["group", "群名", "text"], ["sender", "發紅包的人", "text"], ["grabber", "搶紅包的人", "text"], ["others", "其他成員", "text"]],
+  c2: [["greet", "祝福語", "text"], ["label", "卡片下方小字", "text"], ["total", "紅包總額（元）", "text"], ["mine", "搶到金額（元）", "text"], ["taps", "按幾下才打開", "number"], ["anyKey", "亂按也會打對總額", "check"]],
+  c3: [["hist", "開場前已有的訊息", "area"], ["cueGrab", "搶紅包：依序跳出", "area"], ["cueSend", "發紅包：依序跳出", "area"]],
+  c4: [["cue", "放訊息方式", "select", [["tap", "點群名"], ["timer", "倒數自動"]]], ["delay", "倒數秒數", "number"], ["sound", "提示音", "check"], ["vibrate", "震動（Android）", "check"],
+    ["bar", "假的狀態列", "select", [["auto", "自動"], ["on", "顯示"], ["off", "不顯示"]]], ["clock", "假狀態列的時間", "text"]],
+};
+function buildForm() {
+  for (const [id, fs] of Object.entries(FORM)) {
+    const c = $("#" + id); c.innerHTML = "";
+    for (const [k, lab, type, opts] of fs) {
+      let h = `<label for="f_${k}">${lab}</label>`;
+      if (type === "area") h += `<textarea id="f_${k}" spellcheck="false">${esc(cfg[k])}</textarea>`;
+      else if (type === "select") h += `<select id="f_${k}">${opts.map(([v, t]) => `<option value="${v}"${cfg[k] === v ? " selected" : ""}>${t}</option>`).join("")}</select>`;
+      else if (type === "check") h += `<input id="f_${k}" type="checkbox"${cfg[k] ? " checked" : ""}>`;
+      else h += `<input id="f_${k}" type="${type}" value="${esc(cfg[k])}" autocomplete="off"${type === "number" ? ' min="1" max="60" inputmode="numeric"' : ""}>`;
+      const r = el(`<div class="f${type === "area" ? " col" : ""}">${h}</div>`);
+      const i = $("#f_" + k, r);
+      i.addEventListener("input", () => {
+        cfg[k] = type === "check" ? i.checked : type === "number" ? Math.max(1, Math.min(60, parseInt(i.value, 10) || 1)) : i.value;
+        save(); if (id === "c1") buildAvs();
+      });
+      c.append(r);
+    }
+  }
+  buildAvs();
+}
+function buildAvs() {
+  const c = $("#avs"); c.innerHTML = "";
+  for (const n of people()) {
+    const r = el(`<label>${avatar(n)}${esc(n)}<input type="file" accept="image/*"></label>`);
+    $("input", r).addEventListener("change", async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const im = new Image(); im.src = URL.createObjectURL(f);
+      try { await im.decode(); } catch (x) { return; }
+      const s = Math.min(im.naturalWidth, im.naturalHeight), cv = document.createElement("canvas"); cv.width = cv.height = 180;
+      cv.getContext("2d").drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 180, 180);
+      cfg.avatars = { ...cfg.avatars, [n]: cv.toDataURL("image/jpeg", .85) }; URL.revokeObjectURL(im.src); save(); buildAvs();
+    });
+    c.append(r);
+  }
+}
+
+/* ---------- 圖示 ---------- */
+const st = 'fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+const ICON = {
+  back: `<svg width="13" height="22" viewBox="0 0 13 22" ${st} style="stroke-width:2"><path d="M11 2 2 11l9 9"/></svg>`,
+  more: `<svg width="22" height="6" viewBox="0 0 22 6" fill="#1a1a1a"><circle cx="3" cy="3" r="2.1"/><circle cx="11" cy="3" r="2.1"/><circle cx="19" cy="3" r="2.1"/></svg>`,
+  voice: `<svg viewBox="0 0 30 30" ${st}><circle cx="15" cy="15" r="12.5"/><path d="M11.5 13.2a2.6 2.6 0 0 1 0 3.6M14.4 10.6a6.2 6.2 0 0 1 0 8.8M17.3 8a10 10 0 0 1 0 14"/></svg>`,
+  smile: `<svg viewBox="0 0 30 30" ${st}><circle cx="15" cy="15" r="12.5"/><path d="M8.6 17a6.6 6.6 0 0 0 12.8 0z"/><circle cx="10.8" cy="11.6" r=".9" fill="#1a1a1a"/><circle cx="19.2" cy="11.6" r=".9" fill="#1a1a1a"/></svg>`,
+  plus: `<svg viewBox="0 0 30 30" ${st}><circle cx="15" cy="15" r="12.5"/><path d="M15 9v12M9 15h12"/></svg>`,
+  del: `<svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="#111" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round" style="vertical-align:-3px"><path d="M8 2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-6-8zM12 7l6 6M18 7l-6 6"/></svg>`,
+  x: `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l12 12M15 3 3 15"/></svg>`,
+};
+const ENV = `<svg viewBox="0 0 34 41"><rect width="34" height="41" rx="4" fill="#e0573f"/><path d="M0 4a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v10c-9 6.500-25 6.500-34 0z" fill="#ec6a50"/><circle cx="17" cy="18.500" r="5.600" fill="#f5d08a"/><path d="M15 16.500l2 2.300 2-2.300M17 18.800v3M15.200 19.600h3.600" fill="none" stroke="#d04a34" stroke-width="1" stroke-linecap="round"/></svg>`;
+const MINI = `<svg viewBox="0 0 12 14"><rect width="12" height="14" rx="1.500" fill="#e0573f"/><circle cx="6" cy="6.300" r="2" fill="#f5d08a"/></svg>`;
+const g2 = 'fill="none" stroke="#333" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"';
+const PANEL = [
+  ["照片", `<rect x="3" y="5" width="24" height="20" rx="3"/><circle cx="10" cy="12" r="2"/><path d="M4 22l7-6 5 4 4-4 6 6"/>`],
+  ["拍摄", `<rect x="3" y="8" width="24" height="17" rx="3"/><path d="M11 8l2-3h4l2 3"/><circle cx="15" cy="16" r="5"/>`],
+  ["视频通话", `<rect x="3" y="8" width="16" height="14" rx="3"/><path d="M19 13l8-4v12l-8-4"/>`],
+  ["位置", `<path d="M15 27s9-8 9-15a9 9 0 0 0-18 0c0 7 9 15 9 15z"/><circle cx="15" cy="12" r="3"/>`],
+  ["红包", `<rect x="6" y="3" width="18" height="24" rx="3"/><path d="M6 10c5 4 13 4 18 0"/><circle cx="15" cy="14" r="3"/>`],
+  ["转账", `<path d="M4 11h20l-5-5M26 19H6l5 5"/>`],
+  ["语音输入", `<rect x="11" y="3" width="8" height="15" rx="4"/><path d="M6 14a9 9 0 0 0 18 0M15 23v4"/>`],
+  ["收藏", `<path d="M15 4l10 5.500v11L15 26 5 20.500v-11zM5 9.500 15 15l10-5.500M15 15v11"/>`],
+];
+/* 預設頭像：簡單插畫，不是任何真人 */
+const ART = [
+  `<rect width="48" height="48" fill="#f6b8a6"/><circle cx="24" cy="30" r="15" fill="#f58a3c"/><path d="M24 15c2-6 8-7 11-5-2 5-7 6-11 5z" fill="#4f8a4c"/>`,
+  `<rect width="48" height="48" fill="#22405f"/><circle cx="35" cy="13" r="6" fill="#f5e3b0"/><path d="M0 40 14 22l9 11 8-9 17 18v6H0z" fill="#3f6a8f"/><path d="M0 48 20 34l28 14z" fill="#16304a"/>`,
+  `<rect width="48" height="48" fill="#cfe6df"/><path d="M10 20 14 9l8 7h6l7-7 3 11c2 12-4 20-14 20S8 32 10 20z" fill="#5b5048"/><circle cx="18" cy="25" r="2.200" fill="#f3e6b0"/><circle cx="30" cy="25" r="2.200" fill="#f3e6b0"/><path d="M22 31h4l-2 2.500z" fill="#e79c93"/>`,
+  `<rect width="48" height="48" fill="#f2d16b"/><path d="M0 31c8-5 16-5 24 0s16 5 24 0v17H0z" fill="#3f9db5"/><circle cx="14" cy="15" r="7" fill="#fff6d8"/>`,
+  `<rect width="48" height="48" fill="#3b3a46"/><path d="M13 18h20v12a10 10 0 0 1-20 0z" fill="#e8e2d6"/><path d="M33 20h3a4 4 0 0 1 0 9h-3" fill="none" stroke="#e8e2d6" stroke-width="2.500"/><path d="M19 13c0-3 3-3 3-6M26 13c0-3 3-3 3-6" fill="none" stroke="#a9a6b5" stroke-width="2" stroke-linecap="round"/>`,
+  `<rect width="48" height="48" fill="#e6d3e6"/><g fill="#d4688f"><circle cx="24" cy="14" r="7"/><circle cx="33" cy="21" r="7"/><circle cx="30" cy="32" r="7"/><circle cx="18" cy="32" r="7"/><circle cx="15" cy="21" r="7"/></g><circle cx="24" cy="24" r="5" fill="#f7d774"/>`,
+  `<rect width="48" height="48" fill="#9fc5e8"/><path d="M0 34l11-9 8 6 10-14 19 17v14H0z" fill="#fff"/><path d="M0 40h48v8H0z" fill="#6fa06a"/>`,
+  `<rect width="48" height="48" fill="#b7473a"/><circle cx="24" cy="24" r="13" fill="none" stroke="#f3d79b" stroke-width="2.500"/><path d="M17 24h14M24 17v14" stroke="#f3d79b" stroke-width="2.500"/>`,
+];
+function avatar(n) {
+  const a = cfg.avatars[n];
+  if (a) return `<div class="av"><img src="${a}" alt=""></div>`;
+  return `<div class="av"><svg viewBox="0 0 48 48">${ART[Math.max(0, people().indexOf(n)) % ART.length]}</svg></div>`;
+}
+
+/* ---------- 金額分配：發的人不搶，其他人一人一個；固定亂數，每一條 take、兩支手機都一樣 ---------- */
+const cents = (s) => Math.max(1, Math.round((parseFloat(s) || 0) * 100));
+const yuan = (c) => (c / 100).toFixed(2);
+function split() {
+  const ppl = people().filter((p) => p !== cfg.sender), rest = ppl.filter((p) => p !== cfg.grabber), total = Math.max(cents(cfg.total), ppl.length), mine = Math.min(cents(cfg.mine), total - rest.length);
+  let seed = 20270206; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const w = rest.map(() => .45 + rnd()), sum = w.reduce((a, b) => a + b, 0);
+  const even = (total - mine) / Math.max(1, rest.length);
+  let v = w.map((x) => (total - mine) * x / sum);
+  if (mine > even) { const mx = Math.max(...v); if (mx >= mine) { const k = (mine * .92 - even) / (mx - even); v = v.map((x) => even + (x - even) * Math.max(0, k)); } }
+  v = v.map((x) => Math.max(1, Math.floor(x)));
+  if (v.length) v[v.length - 1] += total - mine - v.reduce((a, b) => a + b, 0);
+  const rows = rest.map((n, i) => ({ n, c: v[i] }));
+  rows.splice(Math.min(1, rows.length), 0, { n: cfg.grabber, c: mine });
+  const top = Math.max(...rows.map((r) => r.c));
+  return rows.map((r) => ({ ...r, best: r.c === top }));
+}
+
+/* ---------- 聊天 ---------- */
+let mode = "grab", me = "", queue = [], timers = [], running = false, opened = false;
+const list = $("#list"), phone = $("#phone");
+const later = (f, ms) => { const t = setTimeout(f, ms); timers.push(t); return t; };
+const parse = (s) => s.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+  const m = l.match(/^([^：:]+)[：:]\s*(.*)$/); const n = m ? m[1].trim() : cfg.sender, t = m ? m[2] : l;
+  return { n, t, rp: /^\[(红包|紅包)\]$/.test(t.trim()) };
+});
+const down = () => { list.scrollTop = list.scrollHeight; };
+function add(msg, anim) {
+  const mine = msg.n === me;
+  const body = msg.rp
+    ? `<button class="rp"><div class="u">${ENV}<div><b>${esc(cfg.greet)}</b><small hidden></small></div></div><div class="d">${esc(cfg.label)}</div></button>`
+    : `<div class="bb">${esc(msg.t)}</div>`;
+  const r = el(`<div class="m${mine ? " me" : ""}${anim ? " new" : ""}">${avatar(msg.n)}<div class="bd"><div class="nm">${esc(msg.n)}</div>${body}</div></div>`);
+  if (msg.rp) $(".rp", r).addEventListener("click", () => openPacket(msg.n, $(".rp", r)));
+  list.append(r); down();
+  if (anim && !mine) ding(msg.rp);
+  return r;
+}
+function sys(h) { list.append(el(`<div class="sys">${MINI}${h}</div>`)); down(); }
+function markDone(card, label) { card.classList.add("done"); const s = $("small", card); s.textContent = label; s.hidden = false; }
+
+function next() {
+  if (!running || $("#ctl")) return;
+  const m = queue.shift(); if (m) add(m, true);
+}
+const now = () => { if (!phone.classList.contains("nofake")) return cfg.clock; const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+function start(m) {
+  mode = m; me = m === "grab" ? cfg.grabber : cfg.sender;
+  timers.forEach(clearTimeout); timers = []; running = true; opened = false;
+  phone.querySelectorAll("#dlg,.page,.toast,#ctl").forEach((n) => n.remove());
+  $("#panel").hidden = true; list.innerHTML = "";
+  $("#title").textContent = `${cfg.group}(${people().length})`;
+  const fake = cfg.bar === "on" || (cfg.bar === "auto" && !(IOS && STANDALONE));
+  phone.classList.toggle("nofake", !fake);
+  phone.querySelectorAll("[data-sb]").forEach(fillBar);
+  list.append(el(`<div class="tm">${esc(now())}</div>`));
+  parse(cfg.hist).forEach((x) => add(x, false));
+  queue = parse(m === "grab" ? cfg.cueGrab : cfg.cueSend);
+  if (cfg.cue === "timer") queue.forEach((_, i) => later(next, cfg.delay * 1000 + i * 1400));
+  $("#setup").hidden = true; phone.hidden = false; tint("#ededed"); down();
+}
+function fillBar(n) {
+  n.innerHTML = `<span>${esc(cfg.clock)}</span><i><svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect y="8" width="3" height="4" rx=".8"/><rect x="4.600" y="5.500" width="3" height="6.500" rx=".8"/><rect x="9.200" y="3" width="3" height="9" rx=".8"/><rect x="13.800" width="3" height="12" rx=".8"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><path d="M1 4.200a10 10 0 0 1 14 0M3.500 7a6.400 6.400 0 0 1 9 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="1.800" fill="currentColor"/><rect x="24" y="4" width="1.600" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></i>`;
+}
+/* iPhone 的狀態列：舊版看 theme-color，iOS 26 起看網頁底色，兩個都設 */
+const tint = (c) => { $('meta[name="theme-color"]').content = c; document.documentElement.style.background = document.body.style.background = c; };
+
+/* ---------- 開紅包 ---------- */
+function openPacket(from, card) {
+  if ($("#dlg")) return;
+  if (opened || from === me) return result(from, false);
+  const d = el(`<div id="dlg"><div class="wrap"><div class="env"><div class="c"><div class="who">${avatar(from)}${esc(from)}的红包</div><div class="g">${esc(cfg.greet)}</div></div>
+    <button class="coin" aria-label="開"><span>開</span></button></div><button class="x" aria-label="關閉">${ICON.x}</button></div></div>`);
+  let hits = 0, busy = false; const coin = $(".coin", d);
+  coin.addEventListener("pointerdown", () => {
+    if (busy) return;
+    hits++; buzz(15); coin.classList.remove("hit"); void coin.offsetWidth; coin.classList.add("hit");
+    if (hits < cfg.taps) return;
+    busy = true; coin.classList.remove("hit"); coin.classList.add("spin");
+    later(() => { $(".env", d).classList.add("open"); chime(); buzz(40); }, 950);
+    later(() => { opened = true; markDone(card, "已领取"); sys(`你领取了${esc(from)}的<em>红包</em>`); result(from, true); d.remove(); }, 1180);
+  });
+  $(".x", d).addEventListener("click", () => { if (!busy) { d.remove(); tint("#ededed"); } });
+  phone.append(d); tint("#5f5f5f");
+}
+function result(from, first) {
+  if ($("#res")) return;
+  const rows = split(), my = rows.find((r) => r.n === me), got = opened && mode === "grab" && my;
+  const p = el(`<div class="page${first ? "" : " slide"}" id="res"><div class="top"><div class="sb" data-sb></div><div class="nav"><button class="l bk" aria-label="返回" style="height:46px">${ICON.back.replace(/#1a1a1a/g, "#f7dcae")}</button><div class="t"></div><div class="r">${ICON.more.replace(/#1a1a1a/g, "#f7dcae")}</div></div><div class="arc"></div></div>
+    <div class="res"><div class="who">${avatar(from)}${esc(from)}的红包<u>拼</u></div><div class="g">${esc(cfg.greet)}</div>
+    ${got ? `<div class="amt${first ? " in" : ""}">${yuan(my.c)}<small>元</small></div><div class="to">已存入零钱，可直接消费</div>` : ""}
+    <div class="sep"></div><div class="cnt">${mode === "send" ? `已领取${claimed}/${rows.length}个，共${yuan(rows.slice(0, claimed).reduce((a, r) => a + r.c, 0))}/${yuan(rows.reduce((a, r) => a + r.c, 0))}元` : `${rows.length}个红包，8秒被抢光`}</div>
+    ${(mode === "send" ? rows.slice(0, claimed) : rows).map((r) => `<div class="row">${avatar(r.n)}<div class="n">${esc(r.n)}<small>${esc(now())}</small></div><div class="a">${yuan(r.c)}元${r.best && (mode === "grab" || claimed >= rows.length) ? "<small>手气最佳</small>" : ""}</div></div>`).join("")}</div></div>`);
+  fillBar($("[data-sb]", p));
+  $(".bk", p).addEventListener("click", () => { p.remove(); tint("#ededed"); down(); });
+  phone.append(p); tint("#e0573f");
+}
+
+/* ---------- 發紅包 ---------- */
+let claimed = 0;
+$("#panel").innerHTML = PANEL.map(([t, d]) => `<button data-p="${t}"><span><svg viewBox="0 0 30 30" ${g2}>${d}</svg></span>${t}</button>`).join("");
+$("#plus").addEventListener("click", () => { $("#panel").hidden = !$("#panel").hidden; down(); });
+list.addEventListener("click", (e) => { if (!e.target.closest(".rp")) $("#panel").hidden = true; });
+$("#panel").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b && b.dataset.p === "红包") compose(); });
+
+function compose() {
+  if ($("#send")) return;
+  const want = yuan(cents(cfg.total)).replace(/\.00$/, ""); let val = "";
+  const p = el(`<div class="page slide" id="send"><div class="sb" data-sb></div><div class="nav"><button class="l bk" aria-label="返回" style="height:46px">${ICON.back}</button><div class="t">发红包</div><div class="r">${ICON.more}</div></div>
+    <div class="kind">拼手气红包 ▾</div>
+    <div class="fld"><span>红包个数</span><span class="v">${split().length} 个</span></div>
+    <div class="fld on" id="amtf"><em>拼</em><span>总金额</span><span class="v ph">¥0.00</span></div>
+    <div class="fld"><span>${esc(cfg.greet)}</span></div>
+    <div class="big">¥0.00</div><button class="go" disabled>塞钱进红包</button>
+    <div class="kb">${["1", "2", "3", "DEL", "4", "5", "6", "OK", "7", "8", "9", "0", "."].map((k) => k === "OK" ? '<button class="ok" data-k="OK">确定</button>' : `<button data-k="${k}"${k === "0" ? ' class="z"' : ""}${k === "DEL" ? ' aria-label="刪除"' : ""}>${k === "DEL" ? ICON.del : k}</button>`).join("")}</div></div>`);
+  const kb = $(".kb", p), v = $("#amtf .v", p), big = $(".big", p), go = $(".go", p);
+  const paint = () => { v.textContent = val ? "¥" + val : "¥0.00"; v.classList.toggle("ph", !val); big.textContent = "¥" + (parseFloat(val) || 0).toFixed(2); go.disabled = !(parseFloat(val) > 0); };
+  kb.addEventListener("pointerdown", (e) => {
+    const k = e.target.closest("[data-k]")?.dataset.k; if (!k) return; buzz(8);
+    if (k === "OK") { kb.hidden = true; $("#amtf", p).classList.remove("on"); return; }
+    if (k === "DEL") val = val.slice(0, -1);
+    else if (cfg.anyKey) val = want.slice(0, val.length + 1);
+    else if (k !== "." ? !/\.\d\d$/.test(val) && val.length < 8 : val && !val.includes(".")) val += k;
+    paint();
+  });
+  $("#amtf", p).addEventListener("click", () => { kb.hidden = false; $("#amtf", p).classList.add("on"); });
+  $(".bk", p).addEventListener("click", () => p.remove());
+  go.addEventListener("click", () => {
+    kb.hidden = true; go.disabled = true; phone.append(el('<div class="toast"></div>'));
+    later(() => { $(".toast", phone)?.remove(); p.remove(); $("#panel").hidden = true; sent(); }, 900);
+  });
+  fillBar($("[data-sb]", p)); phone.append(p);
+}
+function sent() {
+  claimed = 0;
+  const r = add({ n: me, rp: true }, true), card = $(".rp", r); chime();
+  const who = split();
+  who.forEach((x, i) => later(() => { claimed = i + 1; sys(`${esc(x.n)}领取了你的<em>红包</em>`); if (i === who.length - 1) markDone(card, "已被领完"); }, 1300 + i * 420));
+}
+
+/* ---------- 聲音、震動 ---------- */
+let ac;
+function tone(f, t, d, g = .16) { if (!ac) return; const o = ac.createOscillator(), a = ac.createGain(), n = ac.currentTime + t; o.type = "sine"; o.frequency.value = f; a.gain.setValueAtTime(0, n); a.gain.linearRampToValueAtTime(g, n + .012); a.gain.exponentialRampToValueAtTime(.0001, n + d); o.connect(a).connect(ac.destination); o.start(n); o.stop(n + d); }
+const buzz = (ms) => { if (cfg.vibrate && navigator.vibrate) navigator.vibrate(ms); };
+const ding = (rp) => { buzz(rp ? [60, 60, 60] : 40); if (cfg.sound) { tone(1180, 0, .18); tone(1570, .1, .28); } };
+const chime = () => { if (cfg.sound) [1320, 1760, 2090, 2640].forEach((f, i) => tone(f, i * .07, .3, .12)); };
+
+/* ---------- 控制：點群名 / 長按 / 鍵盤 ---------- */
+const hot = $("#hot"); let press = 0, held = false;
+hot.addEventListener("pointerdown", () => { held = false; clearTimeout(press); press = setTimeout(() => { held = true; control(); }, 900); });
+hot.addEventListener("pointerup", () => { clearTimeout(press); if (!held && cfg.cue === "tap") next(); });
+["pointercancel", "pointerleave"].forEach((e) => hot.addEventListener(e, () => clearTimeout(press)));
+function control() {
+  if ($("#ctl")) return; buzz(30);
+  const c = el(`<div id="ctl"><p>拍攝控制</p><button data-c="again">重來一次</button><button data-c="close">繼續</button><button data-c="exit">回設定頁</button></div>`);
+  c.addEventListener("click", (e) => { const k = e.target.dataset.c; if (!k) return; c.remove(); if (k === "again") again(); if (k === "exit") exit(); });
+  phone.append(c);
+}
+const again = async () => { await load(700); start(mode); };
+function exit() {
+  buildForm();
+  running = false; timers.forEach(clearTimeout); timers = []; phone.hidden = true; $("#setup").hidden = false; tint("#f6f3ef");
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+addEventListener("keydown", (e) => {
+  if (!running) return;
+  if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); next(); }
+  if (e.key === "r" || e.key === "R") again();
+});
+addEventListener("contextmenu", (e) => { if (running) e.preventDefault(); });
+addEventListener("gesturestart", (e) => e.preventDefault());
+
+let lock;
+async function awake() { try { lock = await navigator.wakeLock?.request("screen"); } catch (e) {} }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && running) awake(); });
+
+document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", async () => {
+  if (!ac && (window.AudioContext || window.webkitAudioContext)) { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); }
+  const rq = document.documentElement.requestFullscreen;
+  if (rq && !IOS) rq.call(document.documentElement, { navigationUI: "hide" }).catch(() => {});
+  awake(); await load(700); start(b.dataset.go);
+}));
+$("#reset").addEventListener("click", () => { if (confirm("把所有設定和頭像恢復成預設值？")) { cfg = clean({}); save(); buildForm(); } });
+document.querySelectorAll("[data-i]").forEach((n) => { n.innerHTML = ICON[n.dataset.i]; });
+$("#ios").hidden = !(IOS && !STANDALONE);
+$("#iosList").hidden = !IOS;
+document.addEventListener("touchstart", () => {}, { passive: true });   // iOS 要有這個，按下去的變色才會出現
+load(2500).then(buildForm).then(prepare);
+</script>
+</body>
+</html>
