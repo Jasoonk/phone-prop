@@ -106,30 +106,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .panel span{width:60px;height:60px;border-radius:14px;background:#fff;display:grid;place-items:center}
 .panel svg{width:29px;height:29px}
 
-/* 紅包彈窗 */
-#dlg{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.6);display:grid;place-items:center;animation:fade .18s both}
-@keyframes fade{from{opacity:0}}
-.env{position:relative;width:min(82vw,340px);aspect-ratio:.605;border-radius:16px;background:#cf4b38;overflow:hidden;color:#ebcd9a;text-align:center;animation:envin .28s cubic-bezier(.2,1.1,.4,1) both}
-@keyframes envin{from{transform:scale(.72);opacity:0}}
-.env:before{content:"";position:absolute;left:-30%;right:-30%;top:-40%;height:115%;border-radius:50%;background:#e0573f;box-shadow:0 3px 9px rgba(90,15,5,.28)}
-.env .c{position:absolute;left:0;right:0;top:17%;padding:0 24px}
-.env .who{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:500}
-.env .who .av{width:26px;height:26px;border-radius:4px}
-.env .g{font-size:24px;line-height:1.35;margin-top:20px;font-weight:500}
-.coin{position:absolute;left:50%;top:75%;width:100px;height:100px;margin:-50px 0 0 -50px;perspective:500px;z-index:2}
-.coin span{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#f4ddb3,#e9c88f);color:#3d3026;font-size:40px;font-family:"Songti SC","Noto Serif SC","Noto Serif CJK SC","SimSun",serif;font-weight:700;display:grid;place-items:center;box-shadow:0 3px 8px rgba(80,10,0,.28);transition:transform .07s}
-.coin:active span{transform:scale(.93)}
-.coin.hit span{animation:hit .16s}
-@keyframes hit{50%{transform:scale(.86) rotate(-5deg)}}
-.coin.spin span{animation:spin .62s linear infinite}
-@keyframes spin{to{transform:rotateY(360deg)}}
-.env .look{position:absolute;left:0;right:0;bottom:4.5%;font-size:13px;opacity:.9}
-.wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
-.x{width:40px;height:40px;border-radius:50%;border:1.5px solid #ebcd9a;color:#ebcd9a;display:grid;place-items:center}
-.x svg{width:17px;height:17px}
-.env.open{animation:envout .3s ease-in both}
-@keyframes envout{to{transform:scale(1.5);opacity:0}}
-
 /* 領取結果 */
 .page{position:absolute;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column;animation:fade .25s both}
 .page.slide{animation:slide .26s cubic-bezier(.2,.8,.2,1) both}
@@ -146,11 +122,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .res .who .av{width:28px;height:28px;border-radius:4px}
 .res .who u{text-decoration:none;font-size:11px;font-weight:500;background:#e5bb74;color:#fff;border-radius:3px;padding:1px 4px}
 .res .g{font-size:15px;color:#9a9a9a;margin-top:10px}
-.res .amt{color:#bf9b5c;margin-top:22px;font-size:58px;font-weight:600;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums}
-.res .amt small{font-size:17px;font-weight:500;margin-left:5px;letter-spacing:0}
-.res .amt.in{animation:amt .5s cubic-bezier(.2,1.5,.4,1) both .1s}
-@keyframes amt{from{transform:scale(.4);opacity:0}}
-.res .to{font-size:14px;color:#bf9b5c;margin-top:8px}
 .res .sep{height:10px;background:#f2f2f2;margin-top:34px}
 .res .cnt{text-align:left;font-size:14px;color:#9a9a9a;padding:11px 16px;border-bottom:.5px solid #ececec}
 .row{display:flex;gap:11px;padding:11px 16px 11px 0;margin-left:16px;border-bottom:.5px solid #ececec;text-align:left}
@@ -194,14 +165,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 
 <div id="setup"><div class="in">
   <h1>紅包拍攝道具</h1>
-  <p class="sub">拍片用的假畫面：沒有登入、不碰真錢、不會送出任何資料，名字和金額都是假的。選一支手機要演的角色，畫面就會全螢幕開始。<br><span lang="en">Film prop. Fictional screens only: no login, no payment, nothing is sent anywhere.</span></p>
+  <p class="sub">拍片用的假畫面：沒有登入、不碰真錢、不會送出任何資料，名字和金額都是假的。按下面的按鈕，畫面就會全螢幕開始。<br><span lang="en">Film prop. Fictional screens only: no login, no payment, nothing is sent anywhere.</span></p>
   <div class="warn" id="ios" hidden>iPhone 要全螢幕：在 Safari 按「分享」→「加入主畫面」（有「以網頁 App 打開」就讓它開著），再趁有網路時從主畫面的圖示打開一次。之後沒有網路也能用。</div>
-  <button class="scene" data-go="grab"><b>搶紅包（男生的手機）</b><span>群裡跳出紅包 → 點開 → 按「開」→ 看到金額</span></button>
-  <button class="scene two" data-go="send"><b>發紅包（女生的手機）</b><span>收到群訊息 → 按 ＋ → 紅包 → 輸入金額 → 發出，大家陸續領取</span></button>
+  <button class="scene" data-go="send"><b>發紅包（女生的手機）</b><span>收到群訊息 → 按 ＋ → 紅包 → 輸入金額 → 發出，大家陸續領取</span></button>
 
   <h2>拍攝時怎麼控制</h2>
   <ul class="how">
-    <li><b>點一下群名</b>：放出下一則訊息或紅包（也可以改成倒數自動放）</li>
+    <li><b>點一下群名</b>：放出下一則訊息（也可以改成倒數自動放）</li>
     <li><b>長按群名 1 秒</b>：叫出選單，重來一次或回到這一頁</li>
     <li>接藍牙鍵盤可以遠端操作：<b>空白鍵</b>放下一則，<b>R</b> 重來</li>
   </ul>
@@ -224,7 +194,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <div class="card" id="c2"></div>
   <h2>對話</h2>
   <div class="card" id="c3"></div>
-  <p class="hint">每行一則，格式是「名字：內容」。內容寫 [紅包] 就會跳出紅包。</p>
+  <p class="hint">每行一則，格式是「名字：內容」。</p>
   <h2>控制</h2>
   <div class="card" id="c4"></div>
   <button class="plain" id="reset">全部恢復預設值</button>
@@ -251,9 +221,8 @@ const DEF = {
   group: "温哥华年味群", sender: "小雅", grabber: "阿杰", others: "Lily、小陈、Kevin、安安、大伟、Grace、Vivian",
   greet: "送你新年好彩头", label: "红包", total: "888.00", mine: "188.88",
   hist: "小陈：大家新年快乐！🎉\n阿杰：新年快乐！火锅吃起来\nLily：今年谁先发红包？👀",
-  cueGrab: "小雅：来啦来啦，手快有手慢无！\n小雅：[红包]",
   cueSend: "阿杰：@小雅 红包呢？😆\n安安：坐等大红包～",
-  cue: "tap", delay: 5, taps: 1, anyKey: true, sound: false, vibrate: true, bar: "auto", clock: "20:08",
+  cue: "tap", delay: 5, anyKey: true, sound: false, vibrate: true, bar: "auto", clock: "20:08",
   avatars: {},
 };
 const WEB = true;
@@ -285,8 +254,8 @@ async function load(ms) {
 let offline = false;
 function status() {
   $("#syncmsg").textContent = WEB
-    ? (offline ? "✓ 離線可用，已準備好。" : "正在準備離線使用，先保持網路連線…") + "設定只存在這支手機，兩支手機要各設一次。"
-    : online ? "設定存在電腦上，兩支手機共用。改完後，手機按「重來一次」就會更新。" : "沒有連到電腦，設定只存在這支手機。";
+    ? (offline ? "✓ 離線可用，已準備好。" : "正在準備離線使用，先保持網路連線…") + "設定存在這支手機裡。"
+    : online ? "設定存在電腦上。在電腦改完後，手機按「重來一次」就會更新。" : "沒有連到電腦，設定只存在這支手機。";
 }
 /* 線上版：把網頁存進手機，真的存好了才顯示「離線可用」 */
 async function prepare() {
@@ -314,8 +283,8 @@ const STANDALONE = navigator.standalone === true || matchMedia("(display-mode: s
 
 const FORM = {
   c1: [["group", "群名", "text"], ["sender", "發紅包的人", "text"], ["grabber", "搶紅包的人", "text"], ["others", "其他成員", "text"]],
-  c2: [["greet", "祝福語", "text"], ["label", "卡片下方小字", "text"], ["total", "紅包總額（元）", "text"], ["mine", "搶到金額（元）", "text"], ["taps", "按幾下才打開", "number"], ["anyKey", "亂按也會打對總額", "check"]],
-  c3: [["hist", "開場前已有的訊息", "area"], ["cueGrab", "搶紅包：依序跳出", "area"], ["cueSend", "發紅包：依序跳出", "area"]],
+  c2: [["greet", "祝福語", "text"], ["label", "卡片下方小字", "text"], ["total", "紅包總額（元）", "text"], ["mine", "搶紅包的人拿到（元）", "text"], ["anyKey", "亂按也會打對總額", "check"]],
+  c3: [["hist", "開場前已有的訊息", "area"], ["cueSend", "開始後依序跳出", "area"]],
   c4: [["cue", "放訊息方式", "select", [["tap", "點群名"], ["timer", "倒數自動"]]], ["delay", "倒數秒數", "number"], ["sound", "提示音", "check"], ["vibrate", "震動（Android）", "check"],
     ["bar", "假的狀態列", "select", [["auto", "自動"], ["on", "顯示"], ["off", "不顯示"]]], ["clock", "假狀態列的時間", "text"]],
 };
@@ -364,7 +333,6 @@ const ICON = {
   smile: `<svg viewBox="0 0 30 30" ${st}><circle cx="15" cy="15" r="12.5"/><path d="M8.6 17a6.6 6.6 0 0 0 12.8 0z"/><circle cx="10.8" cy="11.6" r=".9" fill="#1a1a1a"/><circle cx="19.2" cy="11.6" r=".9" fill="#1a1a1a"/></svg>`,
   plus: `<svg viewBox="0 0 30 30" ${st}><circle cx="15" cy="15" r="12.5"/><path d="M15 9v12M9 15h12"/></svg>`,
   del: `<svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="#111" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round" style="vertical-align:-3px"><path d="M8 2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-6-8zM12 7l6 6M18 7l-6 6"/></svg>`,
-  x: `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l12 12M15 3 3 15"/></svg>`,
 };
 const ENV = `<svg viewBox="0 0 34 41"><rect width="34" height="41" rx="4" fill="#e0573f"/><path d="M0 4a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v10c-9 6.500-25 6.500-34 0z" fill="#ec6a50"/><circle cx="17" cy="18.500" r="5.600" fill="#f5d08a"/><path d="M15 16.500l2 2.300 2-2.300M17 18.800v3M15.200 19.600h3.600" fill="none" stroke="#d04a34" stroke-width="1" stroke-linecap="round"/></svg>`;
 const MINI = `<svg viewBox="0 0 12 14"><rect width="12" height="14" rx="1.500" fill="#e0573f"/><circle cx="6" cy="6.300" r="2" fill="#f5d08a"/></svg>`;
@@ -396,7 +364,7 @@ function avatar(n) {
   return `<div class="av"><svg viewBox="0 0 48 48">${ART[Math.max(0, people().indexOf(n)) % ART.length]}</svg></div>`;
 }
 
-/* ---------- 金額分配：發的人不搶，其他人一人一個；固定亂數，每一條 take、兩支手機都一樣 ---------- */
+/* ---------- 金額分配：發的人不搶，其他人一人一個；固定亂數，每一條 take 都一樣 ---------- */
 const cents = (s) => Math.max(1, Math.round((parseFloat(s) || 0) * 100));
 const yuan = (c) => (c / 100).toFixed(2);
 function split() {
@@ -415,7 +383,7 @@ function split() {
 }
 
 /* ---------- 聊天 ---------- */
-let mode = "grab", me = "", queue = [], timers = [], running = false, opened = false;
+let me = "", queue = [], timers = [], running = false;
 const list = $("#list"), phone = $("#phone");
 const later = (f, ms) => { const t = setTimeout(f, ms); timers.push(t); return t; };
 const parse = (s) => s.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
@@ -429,7 +397,7 @@ function add(msg, anim) {
     ? `<button class="rp"><div class="u">${ENV}<div><b>${esc(cfg.greet)}</b><small hidden></small></div></div><div class="d">${esc(cfg.label)}</div></button>`
     : `<div class="bb">${esc(msg.t)}</div>`;
   const r = el(`<div class="m${mine ? " me" : ""}${anim ? " new" : ""}">${avatar(msg.n)}<div class="bd"><div class="nm">${esc(msg.n)}</div>${body}</div></div>`);
-  if (msg.rp) $(".rp", r).addEventListener("click", () => openPacket(msg.n, $(".rp", r)));
+  if (msg.rp) $(".rp", r).addEventListener("click", () => result(msg.n));
   list.append(r); down();
   if (anim && !mine) ding(msg.rp);
   return r;
@@ -442,10 +410,10 @@ function next() {
   const m = queue.shift(); if (m) add(m, true);
 }
 const now = () => { if (!phone.classList.contains("nofake")) return cfg.clock; const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
-function start(m) {
-  mode = m; me = m === "grab" ? cfg.grabber : cfg.sender;
-  timers.forEach(clearTimeout); timers = []; running = true; opened = false;
-  phone.querySelectorAll("#dlg,.page,.toast,#ctl").forEach((n) => n.remove());
+function start() {
+  me = cfg.sender;
+  timers.forEach(clearTimeout); timers = []; running = true;
+  phone.querySelectorAll(".page,.toast,#ctl").forEach((n) => n.remove());
   $("#panel").hidden = true; list.innerHTML = "";
   $("#title").textContent = `${cfg.group}(${people().length})`;
   const fake = cfg.bar === "on" || (cfg.bar === "auto" && !(IOS && STANDALONE));
@@ -453,7 +421,7 @@ function start(m) {
   phone.querySelectorAll("[data-sb]").forEach(fillBar);
   list.append(el(`<div class="tm">${esc(now())}</div>`));
   parse(cfg.hist).forEach((x) => add(x, false));
-  queue = parse(m === "grab" ? cfg.cueGrab : cfg.cueSend);
+  queue = parse(cfg.cueSend);
   if (cfg.cue === "timer") queue.forEach((_, i) => later(next, cfg.delay * 1000 + i * 1400));
   $("#setup").hidden = true; phone.hidden = false; tint("#ededed"); down();
 }
@@ -463,32 +431,14 @@ function fillBar(n) {
 /* iPhone 的狀態列：舊版看 theme-color，iOS 26 起看網頁底色，兩個都設 */
 const tint = (c) => { $('meta[name="theme-color"]').content = c; document.documentElement.style.background = document.body.style.background = c; };
 
-/* ---------- 開紅包 ---------- */
-function openPacket(from, card) {
-  if ($("#dlg")) return;
-  if (opened || from === me) return result(from, false);
-  const d = el(`<div id="dlg"><div class="wrap"><div class="env"><div class="c"><div class="who">${avatar(from)}${esc(from)}的红包</div><div class="g">${esc(cfg.greet)}</div></div>
-    <button class="coin" aria-label="開"><span>開</span></button></div><button class="x" aria-label="關閉">${ICON.x}</button></div></div>`);
-  let hits = 0, busy = false; const coin = $(".coin", d);
-  coin.addEventListener("pointerdown", () => {
-    if (busy) return;
-    hits++; buzz(15); coin.classList.remove("hit"); void coin.offsetWidth; coin.classList.add("hit");
-    if (hits < cfg.taps) return;
-    busy = true; coin.classList.remove("hit"); coin.classList.add("spin");
-    later(() => { $(".env", d).classList.add("open"); chime(); buzz(40); }, 950);
-    later(() => { opened = true; markDone(card, "已领取"); sys(`你领取了${esc(from)}的<em>红包</em>`); result(from, true); d.remove(); }, 1180);
-  });
-  $(".x", d).addEventListener("click", () => { if (!busy) { d.remove(); tint("#ededed"); } });
-  phone.append(d); tint("#5f5f5f");
-}
-function result(from, first) {
+/* ---------- 領取詳情 ---------- */
+function result(from) {
   if ($("#res")) return;
-  const rows = split(), my = rows.find((r) => r.n === me), got = opened && mode === "grab" && my;
-  const p = el(`<div class="page${first ? "" : " slide"}" id="res"><div class="top"><div class="sb" data-sb></div><div class="nav"><button class="l bk" aria-label="返回" style="height:46px">${ICON.back.replace(/#1a1a1a/g, "#f7dcae")}</button><div class="t"></div><div class="r">${ICON.more.replace(/#1a1a1a/g, "#f7dcae")}</div></div><div class="arc"></div></div>
+  const rows = split(), got = rows.slice(0, claimed), all = claimed >= rows.length;
+  const p = el(`<div class="page slide" id="res"><div class="top"><div class="sb" data-sb></div><div class="nav"><button class="l bk" aria-label="返回" style="height:46px">${ICON.back.replace(/#1a1a1a/g, "#f7dcae")}</button><div class="t"></div><div class="r">${ICON.more.replace(/#1a1a1a/g, "#f7dcae")}</div></div><div class="arc"></div></div>
     <div class="res"><div class="who">${avatar(from)}${esc(from)}的红包<u>拼</u></div><div class="g">${esc(cfg.greet)}</div>
-    ${got ? `<div class="amt${first ? " in" : ""}">${yuan(my.c)}<small>元</small></div><div class="to">已存入零钱，可直接消费</div>` : ""}
-    <div class="sep"></div><div class="cnt">${mode === "send" ? `已领取${claimed}/${rows.length}个，共${yuan(rows.slice(0, claimed).reduce((a, r) => a + r.c, 0))}/${yuan(rows.reduce((a, r) => a + r.c, 0))}元` : `${rows.length}个红包，8秒被抢光`}</div>
-    ${(mode === "send" ? rows.slice(0, claimed) : rows).map((r) => `<div class="row">${avatar(r.n)}<div class="n">${esc(r.n)}<small>${esc(now())}</small></div><div class="a">${yuan(r.c)}元${r.best && (mode === "grab" || claimed >= rows.length) ? "<small>手气最佳</small>" : ""}</div></div>`).join("")}</div></div>`);
+    <div class="sep"></div><div class="cnt">已领取${claimed}/${rows.length}个，共${yuan(got.reduce((a, r) => a + r.c, 0))}/${yuan(rows.reduce((a, r) => a + r.c, 0))}元</div>
+    ${got.map((r) => `<div class="row">${avatar(r.n)}<div class="n">${esc(r.n)}<small>${esc(now())}</small></div><div class="a">${yuan(r.c)}元${r.best && all ? "<small>手气最佳</small>" : ""}</div></div>`).join("")}</div></div>`);
   fillBar($("[data-sb]", p));
   $(".bk", p).addEventListener("click", () => { p.remove(); tint("#ededed"); down(); });
   phone.append(p); tint("#e0573f");
@@ -554,7 +504,7 @@ function control() {
   c.addEventListener("click", (e) => { const k = e.target.dataset.c; if (!k) return; c.remove(); if (k === "again") again(); if (k === "exit") exit(); });
   phone.append(c);
 }
-const again = async () => { await load(700); start(mode); };
+const again = async () => { await load(700); start(); };
 function exit() {
   buildForm();
   running = false; timers.forEach(clearTimeout); timers = []; phone.hidden = true; $("#setup").hidden = false; tint("#f6f3ef");
@@ -576,7 +526,7 @@ document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click"
   if (!ac && (window.AudioContext || window.webkitAudioContext)) { ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); }
   const rq = document.documentElement.requestFullscreen;
   if (rq && !IOS) rq.call(document.documentElement, { navigationUI: "hide" }).catch(() => {});
-  awake(); await load(700); start(b.dataset.go);
+  awake(); await load(700); start();
 }));
 $("#reset").addEventListener("click", () => { if (confirm("把所有設定和頭像恢復成預設值？")) { cfg = clean({}); save(); buildForm(); } });
 document.querySelectorAll("[data-i]").forEach((n) => { n.innerHTML = ICON[n.dataset.i]; });

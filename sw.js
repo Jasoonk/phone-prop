@@ -1,5 +1,5 @@
 /* Keeps the prop usable with no signal: newest page when online, saved copy otherwise. */
-const PREFIX = "phone-prop-", NAME = PREFIX + "e9b5a585df", HOME = new URL("./", self.location).href;
+const PREFIX = "phone-prop-", NAME = PREFIX + "a000b25401", HOME = new URL("./", self.location).href;
 self.addEventListener("install", (e) => e.waitUntil((async () => {
   const c = await caches.open(NAME);
   await c.addAll([HOME, new URL("icon.png", HOME).href].map((u) => new Request(u, { cache: "reload" })));
